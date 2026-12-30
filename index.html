@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@400..800&display=swap" rel="stylesheet">
@@ -165,15 +165,18 @@ body{background:linear-gradient(180deg,#f4f2fb00 45%,#f4f2fb 100%) 0 0/100% 1300
 .card-art{background:linear-gradient(140deg,color-mix(in srgb,var(--app) 12%,#fde6d8),color-mix(in srgb,var(--app) 22%,#dfe4ff))}
 .contact .wrap{background:linear-gradient(110deg,#fde0cf,#e2d6f8 50%,#c4d4ff);display:grid;grid-template-columns:1fr 340px;column-gap:40px;align-items:center}.contact .wrap>*{grid-column:1}.contact .side{grid-area:1/2/5/3}.contact p{color:#43436b}
 @media(max-width:860px){.hero .wrap{display:flex;flex-direction:column}.hero .art{order:4;margin:28px auto 0;width:min(100%,400px)}.tile{width:56px;height:56px;border-radius:17px}.tile img{width:30px;height:30px}.stats{order:5}.stat{padding:18px}.contact .wrap{display:flex;flex-direction:column;align-items:stretch}.contact .side{order:5;width:min(100%,280px);margin:32px auto 0}}
-.btn,.actions a,.more a{--cx:calc(100% - 23px);position:relative;isolation:isolate;overflow:hidden;gap:8px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,color .25s,border-color .25s}.more a{--cx:22px;gap:10px}
-.btn::before,.actions a::before,.more a::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--gr);clip-path:circle(0 at var(--cx) 50%);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
-.arr{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--gr);color:#fff;font-size:1rem;line-height:1;transition:transform .25s,background .25s,color .25s}.btn:has(.arr){padding-right:7px}.actions a{padding:5px 6px 5px 16px}
+.btn,.actions a,.more a{--cx:calc(100% - 23px);position:relative;isolation:isolate;overflow:hidden;gap:8px;--r:0px;--R:190px;transition:--r 1.1s cubic-bezier(.5,0,.4,1),transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .6s,border-color .6s}.more a,.actions a:only-child{--R:235px}.more a{--cx:22px;--tx:-26px;gap:10px}
+@property --r{syntax:'<length>';inherits:true;initial-value:0px}
+.tx{--tc:var(--tx,calc(100% + var(--g,1px)));background:radial-gradient(circle at var(--tc) 50%,#fff var(--r),var(--ink) calc(var(--r) + .5px));-webkit-background-clip:text;background-clip:text;color:transparent}.actions .tx{--g:24px}
+.btn::before,.actions a::before,.more a::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--gr);clip-path:circle(var(--r) at var(--cx) 50%)}
+.arr{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--gr);color:#fff;font-size:1rem;line-height:1;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s,color .6s;box-shadow:inset 0 0 0 0 #fff}.btn:has(.arr){padding-right:7px}.actions a{padding:5px 6px 5px 16px}
 .btn.primary::before{clip-path:none}.primary .arr{background:#fff;color:#4a43b5}
 .btn:hover,.actions a:hover,.more a:hover,.btn.primary:hover{background:var(--p);color:#fff;border-color:#5b49c2;transform:translateY(-2px);box-shadow:0 14px 26px -12px #5a48c4b3}.btn.primary:hover{background:var(--ac)}
-.btn:hover::before,.actions a:hover::before,.more a:hover::before{clip-path:circle(150% at var(--cx) 50%)}a:hover>.arr{background:#fff;color:#4a43b5;transform:translate(2px,-2px)}.primary:hover>.arr{transform:translateY(3px)}
+.btn:hover,.actions a:hover,.more a:hover{--r:var(--R)}a:hover>.arr{box-shadow:inset 0 0 0 17px #fff;color:#4a43b5;transform:translate(2px,-2px)}.primary:hover>.arr{transform:translateY(3px)}
 @media(max-width:480px){.actions{gap:8px}.actions a{padding:5px 6px 5px 13px;gap:6px;font-size:.95rem;--cx:calc(100% - 20px)}.actions .arr{width:28px;height:28px;font-size:.95rem}}
-@media(prefers-reduced-motion:reduce){.btn,.actions a,.more a,.btn::before,.actions a::before,.more a::before,.arr{transition:none}.btn:hover,.actions a:hover,.more a:hover,a:hover>.arr{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.btn,.actions a,.more a,.arr{transition:none}.btn:hover,.actions a:hover,.more a:hover,a:hover>.arr{transform:none!important}}
 @media(max-width:374px),(min-width:640px) and (max-width:860px),(min-width:960px) and (max-width:1120px){.actions{gap:6px}.actions a{padding:5px 5px 5px 11px;gap:4px;font-size:.88rem;--cx:calc(100% - 18px)}.actions .arr{width:26px;height:26px;font-size:.88rem}}
+@media(forced-colors:active){.tx{background:none;color:LinkText}}
 </style>
 </head>
 <body class="glassy">
@@ -198,9 +201,9 @@ body{background:linear-gradient(180deg,#f4f2fb00 45%,#f4f2fb 100%) 0 0/100% 1300
     <p class="lead">I'm Youssef Ahmed, a Flutter developer in Cairo with 4+ years of experience. I have <strong>11 apps live on Google Play and the App Store</strong>, covering healthcare programs, AI assistants, HR platforms and on-demand commerce. I've also started building 360° experiences in Unity.</p>
     <div class="btns">
       <a class="btn primary" href="#work">See my work <span class="arr">↓</span></a>
-      <a class="btn" href="Youssef_Ahmed_CV.pdf" download>Download CV</a>
-      <a class="btn" href="https://www.linkedin.com/in/youssef-ahmed-flutter-dev/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/YoussefAhmed10" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="Youssef_Ahmed_CV.pdf" download><span class="tx">Download CV</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/youssef-ahmed-flutter-dev/" target="_blank" rel="noopener"><span class="tx">LinkedIn</span></a>
+      <a class="btn" href="https://github.com/YoussefAhmed10" target="_blank" rel="noopener"><span class="tx">GitHub</span></a>
     </div>
 
     <div class="stats">
@@ -228,8 +231,8 @@ body{background:linear-gradient(180deg,#f4f2fb00 45%,#f4f2fb 100%) 0 0/100% 1300
         <p>A patient-support program app for healthcare providers. Doctors enroll patients digitally, capture consent, track treatment and adherence, and receive real-time program updates.</p>
         <div class="chips"><span class="chip">Clean Architecture</span><span class="chip">Bloc</span><span class="chip">Dio</span><span class="chip">Digital consent</span></div>
         <dl class="facts"><div><dt>App Store Egypt, 5 ratings</dt><dd>5.0★</dd></div><div><dt>Version</dt><dd>1.0.12</dd></div><div><dt>Last update</dt><dd>Dec 2026</dd></div></dl><div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.orevan.idraaak" target="_blank" rel="noopener">Google Play <span class="arr">↗</span></a>
-          <a href="https://apps.apple.com/eg/app/idraak/id6752282289" target="_blank" rel="noopener">App Store <span class="arr">↗</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.orevan.idraaak" target="_blank" rel="noopener"><span class="tx">Google Play</span> <span class="arr">↗</span></a>
+          <a href="https://apps.apple.com/eg/app/idraak/id6752282289" target="_blank" rel="noopener"><span class="tx">App Store</span> <span class="arr">↗</span></a>
         </div>
       </article>
 
@@ -241,8 +244,8 @@ body{background:linear-gradient(180deg,#f4f2fb00 45%,#f4f2fb 100%) 0 0/100% 1300
         <p>An AI assistant for medical teams. Users ask questions in plain language and get short answers drawn from their training material. Each answer cites the slide or page it came from, and users can keep a search history and export answer cards.</p>
         <div class="chips"><span class="chip">AI search UX</span><span class="chip">Source citations</span><span class="chip">Export</span></div>
         <dl class="facts"><div><dt>Version</dt><dd>1.0</dd></div><div><dt>App Store release</dt><dd>Aug 2026</dd></div><div><dt>App Store category</dt><dd>Medical</dd></div></dl><div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.orevan.orviai" target="_blank" rel="noopener">Google Play <span class="arr">↗</span></a>
-          <a href="https://apps.apple.com/app/orvi-ai/id6752252569" target="_blank" rel="noopener">App Store <span class="arr">↗</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.orevan.orviai" target="_blank" rel="noopener"><span class="tx">Google Play</span> <span class="arr">↗</span></a>
+          <a href="https://apps.apple.com/app/orvi-ai/id6752252569" target="_blank" rel="noopener"><span class="tx">App Store</span> <span class="arr">↗</span></a>
         </div>
       </article>
 
@@ -254,8 +257,8 @@ body{background:linear-gradient(180deg,#f4f2fb00 45%,#f4f2fb 100%) 0 0/100% 1300
         <p>An HR self-service app. Employees handle attendance, leave requests and payslips (with PDF export). Managers approve requests, post announcements and view reports. The whole app works in both Arabic and English.</p>
         <div class="chips"><span class="chip">Approval workflows</span><span class="chip">PDF export</span><span class="chip">RTL</span><span class="chip">Offline cache</span></div>
         <dl class="facts"><div><dt>Google Play downloads</dt><dd>500+</dd></div><div><dt>Version</dt><dd>3.0.168</dd></div><div><dt>Last update</dt><dd>Dec 2026</dd></div></dl><div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.linkedgates.hrklix" target="_blank" rel="noopener">Google Play <span class="arr">↗</span></a>
-          <a href="https://apps.apple.com/us/app/hrklix/id1496639364" target="_blank" rel="noopener">App Store <span class="arr">↗</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.linkedgates.hrklix" target="_blank" rel="noopener"><span class="tx">Google Play</span> <span class="arr">↗</span></a>
+          <a href="https://apps.apple.com/us/app/hrklix/id1496639364" target="_blank" rel="noopener"><span class="tx">App Store</span> <span class="arr">↗</span></a>
         </div>
       </article>
 
@@ -267,8 +270,8 @@ body{background:linear-gradient(180deg,#f4f2fb00 45%,#f4f2fb 100%) 0 0/100% 1300
         <p>A delivery app for merchants. Shops can request a courier at any hour, manage several branches from one account and track each branch's orders.</p>
         <div class="chips"><span class="chip">Multi-branch</span><span class="chip">Order tracking</span><span class="chip">Maps</span></div>
         <dl class="facts"><div><dt>Google Play, 41 reviews</dt><dd>4.2★</dd></div><div><dt>Downloads</dt><dd>1K+</dd></div><div><dt>Version</dt><dd>3.5.29</dd></div><div><dt>Last update</dt><dd>Dec 2026</dd></div></dl><div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.linkedGates.VoooManagment" target="_blank" rel="noopener">Google Play <span class="arr">↗</span></a>
-          <a href="https://apps.apple.com/us/app/vooo-shop/id1527639517" target="_blank" rel="noopener">App Store <span class="arr">↗</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.linkedGates.VoooManagment" target="_blank" rel="noopener"><span class="tx">Google Play</span> <span class="arr">↗</span></a>
+          <a href="https://apps.apple.com/us/app/vooo-shop/id1527639517" target="_blank" rel="noopener"><span class="tx">App Store</span> <span class="arr">↗</span></a>
         </div>
       </article>
 
@@ -279,17 +282,17 @@ body{background:linear-gradient(180deg,#f4f2fb00 45%,#f4f2fb 100%) 0 0/100% 1300
         </div>
         <p>A browser-based 360° virtual venue I built in Unity for the <strong>1st Gaucher Experts Council · GCC</strong>. It runs on desktop and mobile, and about 300 people attended the event in it.</p>
         <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">WebGL</span><span class="chip">~300 attendees</span></div>
-        <dl class="facts"><div><dt>Event date</dt><dd>14 Nov 2026</dd></div><div><dt>Virtual venue</dt><dd>360°</dd></div><div><dt>Region</dt><dd>GCC</dd></div></dl><div class="actions"><a href="https://360.orevan.org/gaucher_sanofi/" target="_blank" rel="noopener">Open the live event <span class="arr">↗</span></a></div>
+        <dl class="facts"><div><dt>Event date</dt><dd>14 Nov 2026</dd></div><div><dt>Virtual venue</dt><dd>360°</dd></div><div><dt>Region</dt><dd>GCC</dd></div></dl><div class="actions"><a href="https://360.orevan.org/gaucher_sanofi/" target="_blank" rel="noopener"><span class="tx">Open the live event</span> <span class="arr">↗</span></a></div>
       </article>
     </div>
 
     <div class="more">
       More live apps:
-      <a href="https://play.google.com/store/apps/details?id=com.orevan.addx" target="_blank" rel="noopener"><img loading=lazy src="img/i-addx.webp" width="32" height="32" alt="">AD Dx</a>
-      <a href="https://play.google.com/store/apps/details?id=com.orvilabs.orevan" target="_blank" rel="noopener"><img loading=lazy src="img/i-labs.webp" width="32" height="32" alt="">Orvi Labs</a>
-      <a href="https://play.google.com/store/apps/details?id=com.orevan.scienceondemannd" target="_blank" rel="noopener"><img loading=lazy src="img/i-sod.webp" width="32" height="32" alt="">Science on Demand</a>
-      <a href="https://play.google.com/store/apps/details?id=com.orevan.orvi_pms" target="_blank" rel="noopener"><img loading=lazy src="img/i-pms.webp" width="32" height="32" alt="">Orvi PMS</a>
-      <a href="https://play.google.com/store/apps/details?id=com.LinkedGates.vooo_menue" target="_blank" rel="noopener"><img loading=lazy src="img/i-menu.webp" width="32" height="32" alt="">DOYO Menu</a>
+      <a href="https://play.google.com/store/apps/details?id=com.orevan.addx" target="_blank" rel="noopener"><img loading=lazy src="img/i-addx.webp" width="32" height="32" alt=""><span class="tx">AD Dx</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.orvilabs.orevan" target="_blank" rel="noopener"><img loading=lazy src="img/i-labs.webp" width="32" height="32" alt=""><span class="tx">Orvi Labs</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.orevan.scienceondemannd" target="_blank" rel="noopener"><img loading=lazy src="img/i-sod.webp" width="32" height="32" alt=""><span class="tx">Science on Demand</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.orevan.orvi_pms" target="_blank" rel="noopener"><img loading=lazy src="img/i-pms.webp" width="32" height="32" alt=""><span class="tx">Orvi PMS</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.LinkedGates.vooo_menue" target="_blank" rel="noopener"><img loading=lazy src="img/i-menu.webp" width="32" height="32" alt=""><span class="tx">DOYO Menu</span></a>
     </div>
   </div>
 </section>
@@ -362,8 +365,8 @@ body{background:linear-gradient(180deg,#f4f2fb00 45%,#f4f2fb 100%) 0 0/100% 1300
     <p>I'm open to remote roles, on-site roles in the GCC, and roles in Egypt.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:yousef.ahmed124239@gmail.com">yousef.ahmed124239@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/youssef-ahmed-flutter-dev/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="Youssef_Ahmed_CV.pdf" download>Download CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/youssef-ahmed-flutter-dev/" target="_blank" rel="noopener"><span class="tx">LinkedIn</span></a>
+      <a class="btn" href="Youssef_Ahmed_CV.pdf" download><span class="tx">Download CV</span></a>
     </div>
   </div>
 </section>
